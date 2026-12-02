@@ -1,19 +1,21 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
-//I handle player respawn points and collisions with hazards.
-
+// Handles player respawn points, fall limit, and collisions with hazards.
 public class PlayerHealthAndRespawn : MonoBehaviour
 {
     [Header("Respawn Settings")]
-
     public Vector3 currentCheckpoint;
 
-    [Header("Animation")]
+    [Header("Game Over Settings")]
+    public int maxFalls = 3;
+    public string gameOverSceneName = "Game_Over";
+    private int currentFalls = 0;
 
+    [Header("Animation")]
     public Animator characterAnimator;
 
     [Header("Audio Clips")]
-
     public AudioClip hazardSound;
     public AudioClip checkpointSound;
 
@@ -31,15 +33,14 @@ public class PlayerHealthAndRespawn : MonoBehaviour
 
     private void Start()
     {
-        // Block covering how to use the starting position as an initial control point
-
+        // Use the starting position as the initial checkpoint
         currentCheckpoint = transform.position;
+        currentFalls = 0;
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        // Respawn when touching a danger zone
-
+        // Handle hazard collision and check defeat condition
         if (collision.CompareTag("SwampWater"))
         {
             if (AudioManager.Instance != null && hazardSound != null)
@@ -47,11 +48,18 @@ public class PlayerHealthAndRespawn : MonoBehaviour
                 AudioManager.Instance.PlaySFX(hazardSound);
             }
 
+            currentFalls++;
+
+            if (currentFalls >= maxFalls)
+            {
+                LoadGameOverScene();
+                return;
+            }
+
             RespawnAtLastCheckpoint();
         }
 
-        // Save new checkpoint position
-
+       
         if (collision.CompareTag("Checkpoint"))
         {
             currentCheckpoint = collision.transform.position;
@@ -66,21 +74,28 @@ public class PlayerHealthAndRespawn : MonoBehaviour
     public void RespawnAtLastCheckpoint()
     {
         // Place the player at the last checkpoint
-
         transform.position = currentCheckpoint;
 
-        // restore the player's speed so they stop falling
-
+       
         if (rb != null)
         {
             rb.velocity = Vector2.zero;
         }
 
-        // Activate the respawn animation
-
+        // Trigger the respawn animation
         if (characterAnimator != null)
         {
             characterAnimator.SetTrigger("Respawn");
+        }
+    }
+
+    private void LoadGameOverScene()
+    {
+        GameOverNavigation.SaveCurrentSceneForRetry();
+
+        if (!string.IsNullOrEmpty(gameOverSceneName))
+        {
+            SceneManager.LoadScene(gameOverSceneName);
         }
     }
 }

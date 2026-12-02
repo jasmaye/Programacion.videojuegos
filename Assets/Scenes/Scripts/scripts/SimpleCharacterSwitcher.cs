@@ -2,10 +2,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>
-/// Automatically discovers child characters under Player, cycles between them,
-/// and updates the emotional state HUD when switching.
-/// </summary>
 public class SimpleCharacterSwitcher : MonoBehaviour
 {
     [Header("Switch Settings")]
@@ -29,23 +25,34 @@ public class SimpleCharacterSwitcher : MonoBehaviour
         playerController = GetComponent<PlayerController>();
         healthAndRespawn = GetComponent<PlayerHealthAndRespawn>();
 
-        if (emotionalHud == null)
-        {
-            emotionalHud = FindObjectOfType<EmotionalStateHud>();
-        }
-
         CacheChildCharacters();
     }
 
     private void Start()
     {
+        FindHud();
+
         if (characterObjects.Count == 0)
         {
             Debug.LogWarning("No child characters with Animator found under Player.");
             return;
         }
 
+        // Default: the index set in the Inspector
         currentIndex = Mathf.Clamp(startingCharacterIndex, 0, characterObjects.Count - 1);
+
+        string saved = PlayerPrefs.GetString("SelectedCharacter", "Aban");
+        for (int i = 0; i < characterObjects.Count; i++)
+        {
+            if (GetKey(characterObjects[i].name) == saved)
+            {
+                currentIndex = i;
+                break;
+            }
+        }
+
+        Debug.Log($"Guardado: '{saved}' | Elegido: {characterObjects[currentIndex].name}");
+
         ApplyCharacter(currentIndex, playAudio: false);
     }
 
@@ -59,6 +66,27 @@ public class SimpleCharacterSwitcher : MonoBehaviour
             int nextIndex = (currentIndex + 1) % characterObjects.Count;
             ApplyCharacter(nextIndex, playAudio: true);
         }
+    }
+
+    // Always looks for the HUD of the current scene
+    private void FindHud()
+    {
+        emotionalHud = FindObjectOfType<EmotionalStateHud>();
+
+        if (emotionalHud == null)
+        {
+            Debug.LogWarning("SimpleCharacterSwitcher: no EmotionalStateHud found in this scene.");
+        }
+    }
+
+    // Converts an object name into "Trista", "Aban" or "Fragita"
+    private string GetKey(string objectName)
+    {
+        string n = objectName.ToLowerInvariant();
+        if (n.Contains("trista")) return "Trista";
+        if (n.Contains("fragita")) return "Fragita";
+        if (n.Contains("aban")) return "Aban";
+        return objectName;
     }
 
     private void CacheChildCharacters()
@@ -86,6 +114,10 @@ public class SimpleCharacterSwitcher : MonoBehaviour
     {
         currentIndex = index;
 
+     
+        string key = GetKey(characterObjects[currentIndex].name);
+        PlayerPrefs.SetString("SelectedCharacter", key);
+
         for (int i = 0; i < characterObjects.Count; i++)
         {
             characterObjects[i].SetActive(i == currentIndex);
@@ -106,6 +138,8 @@ public class SimpleCharacterSwitcher : MonoBehaviour
             {
                 playerController.characterSprite = activeSprite;
             }
+
+            playerController.characterFacesLeft = key == "Trista";
         }
 
         if (healthAndRespawn != null && activeAnimator != null)
@@ -113,9 +147,11 @@ public class SimpleCharacterSwitcher : MonoBehaviour
             healthAndRespawn.characterAnimator = activeAnimator;
         }
 
+        if (emotionalHud == null) FindHud();
+
         if (emotionalHud != null && activeObject != null)
         {
-            emotionalHud.UpdateEmotionalState(activeObject.name);
+            emotionalHud.UpdateEmotionalState(activeObject.name, playAudio);
         }
 
         if (playAudio && AudioManager.Instance != null && switchSound != null)
