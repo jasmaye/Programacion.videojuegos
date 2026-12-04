@@ -1,31 +1,18 @@
-Reporte de Accesibilidad y Criterios WCAG 2.2 / DUA 
 Rol: UI/UX, Audio y Accesibilidad
 Integrante responsable: Angela Gabriela Becerra Ortiz
-
-Trabajo desarrollado en Unity 
-En la etapa 3 del videojuego de MentalFlex trabajé en la parte de la interfaz, el audio y la accesibilidad la cuales fueron realizadas en el motor de Unity, en estos procedimientos se desarrollaron varios elementos dentro del Canvas, debido a que cada una cumple con una funcion diferente
-Contador de luces de calma (CalmLightsText):  Se usa para mostrar cuantas luces ha recogido el jugar en el juego 
-Subtítulos (SubtitleText): Es usado para mostrar los textos en pantalla y de esta manera el jugador no dependerá solamente de las indicaciones del audio 
-Panel de destello (FlashPanel): Es un elemento visual que sirve para mostrar una respuesta cuando sucede algo importante en el juego, por ejemplo, recoger un objeto 
-Control de volumen (MusicSlider): Permite que el jugador manipule el volumen del juego según sus preferencias 
-Aplicación de los criterios de accesibilidad (WCAG 2.2 y DUA)
-Además, se agregaron criterios de accesibilidad en la interfaz, para que diferentes usuarios puedan entender el juego de una manera fácil de utilizar 
- WCAG 2.2 - Criterio 1.2.2: Subtítulos
-Implementación: Se agregó el elemento SubtitleText para mostrar mensajes en la pantalla.
-Impacto: Esto mejora la comodidad de los usuarios, ya que al tener un buen tamaño y contraste, los textos se pueden leer con mayor facilidad y distinguir mejor del fondo del juego.
- WCAG 2.2 - Criterio 1.4.3: Contraste mínimo
-Implementación: Se utilizó TextMeshPro para los tamaños y legibilidad de los textos, y además el color dependiendo del contraste del juego
-Impacto: Al tener un buen tamaño y color para que contraste con el fondo, los textos son más fáciles de leer para las personas.
-
-WCAG 2.2 - Criterio 1.4.2: Control de audio
-Implementación: Se agregó el control MusicSlider para que el jugador pueda ajustar el volumen de la música.
-Impacto: Esto permite que cada jugador ajuste el volumen como quiera, ya sea bajarlo o quitar la música, para que se sienta más cómodo mientras juega.
-
- DUA - Múltiples formas de representación
-Implementación: Se usaron sonidos y elementos visuales en el juego, como el FlashPanel y el contador CalmLightsText, que  muestra cuántas luces de calma ha recogido el jugador
-
-Impacto: Esto ayuda al jugador a saber cuánto ha avanzado mediante la información que aparece en pantalla y los sonidos del juego
-
-3. Edición de audio
-Para la parte del audio, edité el sonido del salto llamado jump 1 en Audacity. Utilicé la opción de normalizar para ajustar el volumen, ya que antes la música de fondo tapaba un poco el sonido del salto. Con este cambio, el sonido se escucha mejor y se puede distinguir más durante el juego.
+Trabajo desarrollado en Unity
+En el proyecto MentalFlex estuve trabajando en la parte de la interfaz, los sonidos y la accesibilidad del videojuego. En Unity fui agregando y ajustando algunos elementos para que el jugador pudiera tener una mejor experiencia mientras avanzaba por las diferentes zonas.
+Una de las cosas que hice fue trabajar con estos elementos:
+•	CalmLightsText: Lo utilicé para mostrar en pantalla cuántas luces de calma ha recogido el jugador.
+•	SubtitleText: Con este elemento se muestran algunos mensajes en pantalla. La idea es que el jugador también pueda leer la información y no tenga que depender solo del sonido.
+•	FlashPanel: Este panel se utiliza para dar una señal visual cuando ocurre algo en el juego, como recoger un objeto.
+•	MusicSlider: Permite cambiar el volumen de la música. Así, cada jugador puede dejarlo al nivel que le resulte más cómodo.
+Criterios de accesibilidad WCAG 2.2 y DUA
+En esta parte también tuve en cuenta algunos criterios de accesibilidad que se podían aplicar al videojuego.
+•	WCAG 2.2 – Criterio 1.2.2 (Subtítulos): Trabajé con SubtitleText para que los mensajes también aparezcan escritos en la pantalla. Esto ayuda a las personas que no pueden escuchar bien el audio o que prefieren leer.
+•	WCAG 2.2 – Criterio 1.4.3 (Contraste mínimo): Utilicé TextMeshPro para modificar el tamaño y los colores de los textos, tratando de que se vieran bien y fueran fáciles de leer.
+•	WCAG 2.2 – Criterio 1.4.2 (Control de audio): Con MusicSlider se puede subir o bajar la música de acuerdo con lo que necesite cada jugador.
+•	DUA – Múltiples formas de representación: En el juego se combinan los mensajes escritos, las señales visuales y los sonidos. Por ejemplo, el contador de luces permite ver el progreso y el panel de destello sirve como aviso cuando ocurre alguna acción.
+Edición de audio
+También hice un ajuste al sonido del salto llamado jump 1. Para esto utilicé Audacity y seleccioné la opción Normalizar. Lo hice porque cuando probé el juego, noté que el sonido del salto se escuchaba muy bajito y la música de fondo lo tapaba un poco. Después de hacer el ajuste, pude notar que el sonido se diferenciaba mejor durante la partida.
 
