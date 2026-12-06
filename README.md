@@ -1,24 +1,116 @@
-# Programacion.videojuegos
-Etapa 1 - Reconocimiento del entorno y armado de equipos con SCV.
----
-# Integrantes del Proyecto
----
-## Jasbleidy Mayerly Rodriguez Medina
-* **Rol en la industria:** Programadora / Diseñadora
-* **Ubicación:** Zipaquira, Colombia
-* **Perfil:** Estudiante de Ingeniería Multimedia interesada en el desarrollo de videojuegos y el diseño digital.
+# MentalFlex – Stage 3
 
-<img src="./Jasbleidy/Foto_personal.JPG" width="200" alt="Foto Personal">
+## Video Game Programming
 
-## Angela Becerra
-* **Rol:** UX/UI Designer
-* **Ubicación:** Cúcuta, Colombia
-* **Perfil:** Estudiante enfocada en el diseño de interfaz y experiencia de usuario para videojuegos, interesada en mecánicas, accesibilidad e impacto visual.
-<img src="./Gabriela/foto_personal.jpeg" width="200" alt="Foto Personal">
+**Course:** Video Game Programming  
+**Code:** 213027A  
+**Group:** 213027_5  
+**Project:** MentalFlex  
 
 ---
-## Maria Fernanda
-* **Rol:** Programadora/Artista
-* **Ubicación:** Arauca, Colombia
-* **Perfil:** Soy estudiante de Ingeniería Multimedia y me apasiona el dibujo, los colores y la creatividad. Me gusta la idea de crear cosas que puedan entretener, divertir y generar experiencias positivas en otras personas. Me interesa especialmente combinar el arte y la tecnología para desarrollar proyectos creativos. 
-![Foto Personal](./Maria%20Fernanda/Foto%20Personal.jpeg)
+
+# Project Description
+
+MentalFlex is a 2D adventure-platformer video game featuring a pixel-art style, focused on emotional well-being and the recognition of emotions.
+
+Players can choose from three avatars, each representing a different emotional state:
+
+- **Aban:** anxiety and overwhelm.
+- **Trista:** sadness and exhaustion.
+- **Fragita:** frustration and agitation.
+
+Throughout the journey, players must overcome obstacles, interact with "calm lights," activate rest points, and progress through various areas of the swamp, gradually transforming the environment.
+
+---
+
+# Stage 3 Objective
+
+This stage focuses on the implementation of the video game in Unity, integrating:
+
+- Programming.
+- 2D Art.
+- Game mechanics.
+- Audio.
+- UI/UX.
+- Accessibility.
+- Artificial Intelligence (with disclosed usage).
+- GitHub for version control.
+
+---
+
+# Team Members
+
+## Jasbleidy Mayerly Rodríguez Medina
+
+**Primary Role:** Game Designer / Programmer
+
+### Responsibilities
+
+- Design and refinement of game mechanics.
+- Character movement.
+- Jumping.
+- Obstacles.
+- Game rules and systems.
+- Support for the respawn system.
+- Programming in Unity.
+- Testing.
+- Documentation.
+- Participation in the final video.
+
+---
+
+## María Fernanda Madrid Mendivelso
+
+**Primary Role:** 2D Artist / Programmer
+
+### Responsibilities
+
+- Character design or adaptation.
+- Sprites.
+- Pixel-art environments.
+- Objects and obstacles.
+- "Calm lights."
+- Rest points.
+- Asset integration.
+- Programming interactions with "calm lights."
+- Support for the checkpoint and respawn system.
+- Visual transformation of the environment.
+- Documentation of AI usage.
+- Participation in the final video. ---
+
+## Ángela Gabriela Becerra Ortiz
+
+**Primary role:** UI/UX, audio, and accessibility
+
+### Responsibilities
+
+- HUD design.
+- "Calm light" counter.
+- Menus and interface.
+- Audio.
+- Sound effects.
+- Subtitles.
+- Volume control.
+- Visual cues.
+- Accessibility.
+- UI and audio-related programming.
+- Accessibility documentation.
+- Contribution to the final video.
+
+---
+
+# Collaborative Work
+
+Although each team member has a primary area of ​​focus, all three participate in:
+
+- Programming.
+- GitHub.
+- Documentation.
+- Testing.
+- Project integration.
+- Critique sessions.
+- Final review.
+- Recording the demonstration video.
+
+The division of tasks is designed to allow each member to make independent progress in their respective area, with everything subsequently integrated into a single version of the video game.
+
